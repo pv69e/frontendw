@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lemont Society</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --burgundy: #800020;
+      --gold: #C0A16B;
+      --dark-gold: #A08655;
+      --white: #ffffff;
+      --off-white: #f9f9f9;
+      --text-dark: #1a1a1a;
+      --text-light: #444;
+      --light-burgundy: rgba(128, 0, 32, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .header {
+      width: 100%;
+      height: 80px;
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .header.scrolled {
+      height: 70px;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(5px);
+    }
+
+    .logo {
+      height: 50px;
+      transition: all 0.3s ease;
+    }
+
+    .header.scrolled .logo {
+      height: 45px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav a {
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav a:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: var(--burgundy);
+    }
+
+    .nav a:hover:after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--burgundy);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      margin-top: 80px;
+      height: 90vh;
+      min-height: 700px;
+      background-color: var(--off-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(128, 0, 32, 0.2) 0%, rgba(192, 161, 107, 0.2) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-dark {
+      background-color: var(--off-white);
+    }
+
+    .section-burgundy {
+      background-color: var(--burgundy);
+      color: var(--white);
+    }
+
+    .section-burgundy h2,
+    .section-burgundy h3,
+    .section-burgundy p {
+      color: var(--white);
+    }
+
+    .section-burgundy h2:after {
+      background-color: var(--gold);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background-color: var(--gold);
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .section-burgundy p {
+      color: rgba(255,255,255,0.9);
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 4px;
+      background-color: var(--gold);
+      margin: 1.5rem auto;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 3rem 0;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      background-color: var(--off-white);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: var(--gold);
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      border: 1px solid var(--gold);
+    }
+
+    .btn:hover {
+      background-color: var(--dark-gold);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gold);
+      color: var(--burgundy);
+    }
+
+    .btn-dark {
+      background-color: var(--burgundy);
+      color: var(--gold);
+      border: 1px solid var(--burgundy);
+    }
+
+    .btn-dark:hover {
+      background-color: transparent;
+      color: var(--burgundy);
+    }
+
+    .membership-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .membership-card {
+      background-color: var(--white);
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 350px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .membership-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .membership-card h3 {
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .membership-card h3:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--gold);
+    }
+
+    .membership-card ul {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .membership-card li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .membership-card li:before {
+      content: '•';
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+    }
+
+    .membership-card .price {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin: 1.5rem 0;
+    }
+
+    .membership-card .price span {
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial {
+      background-color: var(--white);
+      border-radius: 5px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .testimonial-content {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .testimonial-author img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 1rem;
+      object-fit: cover;
+    }
+
+    .author-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: var(--burgundy);
+    }
+
+    .author-info p {
+      font-size: 0.8rem;
+      margin: 0;
+      color: var(--text-light);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 4rem 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      min-width: 200px;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .section-burgundy .stat-label {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(192, 161, 107, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .social-links a {
+      color: var(--gold);
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--dark-gold);
+      transform: translateY(-3px);
+    }
+
+    .section-burgundy .social-links a {
+      color: var(--white);
+    }
+
+    .section-burgundy .social-links a:hover {
+      color: var(--gold);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 3rem auto;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-content {
+      width: calc(50% - 2rem);
+      padding: 1.5rem;
+      background-color: var(--white);
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-left: auto;
+    }
+
+    .timeline-date {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--gold);
+      color: var(--burgundy);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .timeline-item:nth-child(even) .timeline-date {
+      left: auto;
+      right: 50%;
+      transform: translateX(50%);
+    }
+
+    .timeline-content h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content p {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .nav.active {
+        left: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      h2 {
+        font-size: 2rem;
+      }
+
+      .timeline-line {
+        left: 1rem;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+      }
+
+      .timeline-content {
+        width: 100%;
+        margin-left: 2rem !important;
+      }
+
+      .timeline-date {
+        left: 1rem;
+        transform: none;
+        right: auto;
+      }
+
+      .timeline-item:nth-child(even) .timeline-date {
+        left: 1rem;
+        transform: none;
+        right: auto;
+      }
+
+      .membership-cards, .testimonials {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stats {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stat-item {
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#membership">Membership</a>
+      <a href="#events">Events</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Lemont Society</h1>
+      <div class="gold-line"></div>
+      <p>
+        A founder-first syndicate of builders, breakers, and believers.
+        We move in silence, recruit with intention, and execute with style.
+        This is not your campus club. This is a gateway.
+      </p>
+      <div style="margin-top: 2rem;">
+        <a href="#membership" class="btn">Explore Membership</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p>
+        Founded in 2025, the High Roller Collective is an exclusive network of visionary entrepreneurs, 
+        investors, and creatives who operate at the intersection of innovation and excellence. 
+        Our members are carefully selected for their exceptional talent, integrity, and ambition.
+      </p>
+      <p>
+        We believe in the power of discreet collaboration, where meaningful connections are made 
+        behind closed doors and transformative ideas are nurtured in trusted circles. 
+        Our approach is intentional, our standards uncompromising.
+      </p>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Members Worldwide</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">$500M+</div>
+          <div class="stat-label">Capital Deployed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">40+</div>
+          <div class="stat-label">Successful Exits</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="membership" class="section section-dark">
+      <h2>Membership Tiers</h2>
+      <p>
+        Our membership is structured to provide value at every stage of your journey. 
+        Each tier offers unique benefits tailored to your needs and aspirations.
+      </p>
+
+      <div class="membership-cards">
+        <div class="membership-card">
+          <h3>Associate</h3>
+          <p>For emerging leaders building their foundation</p>
+          <ul>
+            <li>Quarterly networking events</li>
+            <li>Access to member directory</li>
+            <li>Monthly newsletter</li>
+            <li>Online community access</li>
+          </ul>
+          <div class="price">$2,500 <span>/ year</span></div>
+          <a href="#contact" class="btn btn-outline">Apply Now</a>
+        </div>
+
+        <div class="membership-card">
+          <h3>Principal</h3>
+          <p>For established professionals driving impact</p>
+          <ul>
+            <li>All Associate benefits</li>
+            <li>Bi-monthly mastermind sessions</li>
+            <li>Priority event access</li>
+            <li>Deal flow opportunities</li>
+            <li>Annual retreat invitation</li>
+          </ul>
+          <div class="price">$7,500 <span>/ year</span></div>
+          <a href="#contact" class="btn">Apply Now</a>
+        </div>
+
+        <div class="membership-card">
+          <h3>Partner</h3>
+          <p>For industry leaders shaping the future</p>
+          <ul>
+            <li>All Principal benefits</li>
+            <li>Private 1:1 introductions</li>
+            <li>Co-investment opportunities</li>
+            <li>Board seat recommendations</li>
+            <li>VIP access to all events</li>
+          </ul>
+          <div class="price">$15,000 <span>/ year</span></div>
+          <a href="#contact" class="btn btn-dark">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <h2>Events & Timeline</h2>
+      <p>
+        Our curated events are designed for meaningful engagement and strategic relationship building. 
+        From intimate salons to annual retreats, each gathering is an opportunity to connect with 
+        like-minded individuals who share our commitment to excellence.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Quarterly Meetups</h3>
+            <p>Intimate gatherings in key cities worldwide, focused on deep networking and knowledge sharing.</p>
+          </div>
+          <div class="timeline-date">Ongoing</div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Annual Leadership Retreat</h3>
+            <p>Our flagship event held in exclusive locations, featuring world-class speakers and strategic workshops.</p>
+          </div>
+          <div class="timeline-date">June 2025</div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Investment Summit</h3>
+            <p>Private event showcasing vetted opportunities to our Partner members and select guests.</p>
+          </div>
+          <div class="timeline-date">October 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section section-burgundy">
+      <h2>Member Testimonials</h2>
+      <p>
+        Hear from our members about their experiences within the High Roller Collective.
+      </p>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="testimonial-content">
+            "The Collective has been transformative for my business. The connections I've made here have led to three strategic partnerships that wouldn't have happened otherwise."
+          </div>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah J.">
+            <div class="author-info">
+              <h4>Sarah Johnson</h4>
+              <p>Founder, TechScale</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-content">
+            "What sets HRC apart is the quality of interactions. Every conversation is substantive, every introduction meaningful. It's a no-fluff zone for serious operators."
+          </div>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T.">
+            <div class="author-info">
+              <h4>Michael Thompson</h4>
+              <p>Partner, Vertex Capital</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-content">
+            "As a creative professional, I was skeptical about joining a business collective. HRC has completely changed my perspective and opened doors I didn't know existed."
+          </div>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Elena R.">
+            <div class="author-info">
+              <h4>Elena Rodriguez</h4>
+              <p>Creative Director, Studio Nova</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact Us</h2>
+      <p>
+        Interested in learning more about the High Roller Collective? 
+        We welcome serious inquiries from exceptional individuals who align with our values.
+      </p>
+
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="interest">Membership Interest</label>
+            <select id="interest" class="form-control" required>
+              <option value="">Select an option</option>
+              <option value="Associate">Associate</option>
+              <option value="Principal">Principal</option>
+              <option value="Partner">Partner</option>
+              <option value="Not sure">Not sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about yourself</label>
+            <textarea id="message" class="form-control" required></textarea>
+          </div>
+          <button type="submit" class="btn">Submit Application</button>
+        </form>
+      </div>
+
+      <div class="social-links">
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Est. 2025 · Private by design</p>
+    <p>© High Roller Collective. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('nav');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      mobileMenuBtn.innerHTML = nav.classList.contains('active') ? 
+        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('active');
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Form submission
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your application. We will review your information and be in touch soon.');
+      contactForm.reset();
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
